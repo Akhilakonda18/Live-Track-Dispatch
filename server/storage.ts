@@ -1,37 +1,25 @@
-import { type User, type InsertUser } from "@shared/schema";
-import { randomUUID } from "crypto";
-
-// modify the interface with any CRUD methods
-// you might need
+import { type LocationUpdate } from "@shared/schema";
 
 export interface IStorage {
-  getUser(id: string): Promise<User | undefined>;
-  getUserByUsername(username: string): Promise<User | undefined>;
-  createUser(user: InsertUser): Promise<User>;
+  // For this MVP, we might just keep the last location in memory
+  // but let's implement the interface structure.
+  getLastLocation(): Promise<LocationUpdate | undefined>;
+  setLastLocation(location: LocationUpdate): Promise<void>;
 }
 
 export class MemStorage implements IStorage {
-  private users: Map<string, User>;
+  private lastLocation: LocationUpdate | undefined;
 
   constructor() {
-    this.users = new Map();
+    this.lastLocation = undefined;
   }
 
-  async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+  async getLastLocation(): Promise<LocationUpdate | undefined> {
+    return this.lastLocation;
   }
 
-  async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
-  }
-
-  async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+  async setLastLocation(location: LocationUpdate): Promise<void> {
+    this.lastLocation = location;
   }
 }
 
