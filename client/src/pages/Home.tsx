@@ -19,29 +19,14 @@ export default function Home() {
 
   return (
     <div className="relative w-full h-screen bg-black overflow-hidden">
-      
-      {/* Header Overlay */}
-      <div className="absolute top-0 left-0 w-full z-[1000] p-4 pointer-events-none">
-        <div className="container mx-auto flex justify-between items-start">
-          <div className="glass-panel p-4 rounded-2xl pointer-events-auto flex items-center gap-4">
-            <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center text-primary">
-              <Truck className="w-6 h-6" />
-            </div>
-            <div>
-              <h1 className="text-lg font-bold leading-none mb-1">Fleet Command</h1>
-              <p className="text-xs text-muted-foreground">Real-time Logistics Tracker</p>
-            </div>
-          </div>
-
-          <div className="flex flex-col items-end gap-2 pointer-events-auto">
-            <Link href="/driver">
-              <button className="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 px-4 py-2 rounded-xl text-sm font-medium transition-colors backdrop-blur-md flex items-center gap-2">
-                <Navigation className="w-4 h-4" /> Driver Mode
-              </button>
-            </Link>
-            <StatusBadge connected={isConnected} />
-          </div>
-        </div>
+      {/* Top-right corner: Driver Mode link and Status */}
+      <div className="absolute top-4 right-4 z-[1000] flex flex-col items-end gap-2 pointer-events-auto">
+        <Link href="/driver">
+          <button className="bg-primary/10 hover:bg-primary/20 text-primary border border-primary/20 px-4 py-2 rounded-xl text-sm font-medium transition-colors backdrop-blur-md flex items-center gap-2">
+            <Navigation className="w-4 h-4" /> Driver Mode
+          </button>
+        </Link>
+        <StatusBadge connected={isConnected} />
       </div>
 
       {/* Stats Overlay */}
@@ -96,7 +81,7 @@ export default function Home() {
       {/* The Map */}
       <MapContainer 
         center={[DEFAULT_CENTER.lat, DEFAULT_CENTER.lng]} 
-        zoom={13} 
+        zoom={18} 
         scrollWheelZoom={true}
         zoomControl={false}
         className="w-full h-full z-0"

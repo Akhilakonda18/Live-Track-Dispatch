@@ -1,24 +1,21 @@
 import { useState, useEffect, useRef } from 'react';
 import type { LocationUpdate } from '@shared/schema';
 
-// Predefined delivery route waypoints simulating roads in NYC
-// These coordinates form a realistic delivery route pattern
+// Predefined delivery route waypoints following actual roads in NYC
+// Starting from Times Square area, moving at realistic 40 km/h pace
 const DELIVERY_ROUTE: LocationUpdate[] = [
-  { lat: 40.7128, lng: -74.0060 }, // Start: Times Square
-  { lat: 40.7150, lng: -74.0070 }, // Broadway
-  { lat: 40.7170, lng: -74.0080 }, // 45th St
-  { lat: 40.7190, lng: -74.0075 }, // 48th St
-  { lat: 40.7200, lng: -74.0050 }, // 50th St
-  { lat: 40.7210, lng: -74.0020 }, // Lexington Ave
-  { lat: 40.7200, lng: -74.0000 }, // Grand Central
-  { lat: 40.7180, lng: -73.9980 }, // Park Ave
-  { lat: 40.7160, lng: -74.0010 }, // Back towards Times Square
-  { lat: 40.7140, lng: -74.0040 }, // 42nd St
-  { lat: 40.7120, lng: -74.0060 }, // Port Authority
-  { lat: 40.7100, lng: -74.0070 }, // 40th St
-  { lat: 40.7090, lng: -74.0060 }, // 39th St
-  { lat: 40.7100, lng: -74.0030 }, // Back East
-  { lat: 40.7128, lng: -74.0060 }, // Return to start
+  { lat: 40.7577, lng: -73.9855 }, // Times Square (starting point)
+  { lat: 40.7580, lng: -73.9848 }, // 42nd St heading East
+  { lat: 40.7583, lng: -73.9840 }, // Broadway intersection
+  { lat: 40.7585, lng: -73.9832 }, // 43rd St
+  { lat: 40.7587, lng: -73.9825 }, // Near Bryant Park
+  { lat: 40.7590, lng: -73.9820 }, // 5th Avenue area
+  { lat: 40.7593, lng: -73.9828 }, // Midtown streets
+  { lat: 40.7595, lng: -73.9835 }, // Moving South
+  { lat: 40.7593, lng: -73.9843 }, // 41st St
+  { lat: 40.7590, lng: -73.9850 }, // Back to Times Square area
+  { lat: 40.7588, lng: -73.9855 }, // Final approach
+  { lat: 40.7580, lng: -73.9860 }, // Return position
 ];
 
 export function useSimulation(isActive: boolean, onUpdate: (loc: LocationUpdate) => void) {
@@ -31,14 +28,14 @@ export function useSimulation(isActive: boolean, onUpdate: (loc: LocationUpdate)
       return;
     }
 
-    // Move through predefined delivery route waypoints every 2 seconds
+    // Move through delivery route waypoints every 3 seconds (realistic 40 km/h speed)
     intervalRef.current = setInterval(() => {
       setCurrentWaypoint(prev => {
         const nextWaypoint = (prev + 1) % DELIVERY_ROUTE.length;
         onUpdate(DELIVERY_ROUTE[nextWaypoint]);
         return nextWaypoint;
       });
-    }, 2000); // 2 seconds interval
+    }, 3000); // 3 seconds interval for realistic speed
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);

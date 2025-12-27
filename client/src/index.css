@@ -6,8 +6,12 @@
 @tailwind utilities;
 
 /* Smooth marker transitions for map */
+.leaflet-marker-pane {
+  transition: transform 3s ease-in-out !important;
+}
+
 .leaflet-marker-pane img {
-  transition: transform 2s ease-in-out !important;
+  transition: all 3s ease-in-out !important;
 }
 
 :root {
