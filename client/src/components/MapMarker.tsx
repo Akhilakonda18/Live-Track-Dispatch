@@ -18,7 +18,7 @@ const customIcon = new L.DivIcon({
         top: -3px;
         left: -3px;
         box-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
-        transition: all 3s ease-in-out;
+        transition: all 2s ease-in-out;
       "></div>
     </div>
   `,

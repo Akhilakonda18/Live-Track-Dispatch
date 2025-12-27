@@ -15,13 +15,13 @@ export function useSimulation(isActive: boolean, onUpdate: (loc: LocationUpdate)
       return;
     }
 
-    // Simulate movement in a circle - very gradual for realistic speed
+    // Simulate movement in a circle - visible movement every 2 seconds
     intervalRef.current = setInterval(() => {
       setCurrentStep(prev => {
         const nextStep = prev + 1;
-        // Realistic delivery van speed: small increments every 3 seconds
-        const radius = 0.0001; // ~30 feet radius
-        const angle = (nextStep * 0.01) % (2 * Math.PI);
+        // Visible movement: larger radius to see changes clearly
+        const radius = 0.005; // Visible movement radius
+        const angle = (nextStep * 0.15) % (2 * Math.PI);
         
         const lat = BASE_LAT + (radius * Math.cos(angle));
         const lng = BASE_LNG + (radius * Math.sin(angle));
@@ -29,7 +29,7 @@ export function useSimulation(isActive: boolean, onUpdate: (loc: LocationUpdate)
         onUpdate({ lat, lng });
         return nextStep;
       });
-    }, 3000); // 3 seconds interval
+    }, 2000); // 2 seconds interval
 
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);

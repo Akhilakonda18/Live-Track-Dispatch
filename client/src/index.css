@@ -7,7 +7,7 @@
 
 /* Smooth marker transitions for map */
 .leaflet-marker-pane img {
-  transition: transform 3s ease-in-out !important;
+  transition: transform 2s ease-in-out !important;
 }
 
 :root {
