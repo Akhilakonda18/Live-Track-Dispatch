@@ -5,6 +5,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Smooth marker transitions for map */
+.leaflet-marker-pane img {
+  transition: transform 3s ease-in-out !important;
+}
+
 :root {
   --font-body: 'Inter', sans-serif;
   --font-display: 'Outfit', sans-serif;
