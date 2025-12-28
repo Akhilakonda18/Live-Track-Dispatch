@@ -9,8 +9,7 @@ import type { LocationUpdate } from '@shared/schema';
 import { Link } from 'wouter';
 
 export default function Driver() {
-  const trackingId = 'ORDER123'; // Default tracking ID
-  const { isConnected, emitLocation } = useSocket(trackingId);
+  const { isConnected, emitLocation } = useSocket();
   const [isSimulating, setIsSimulating] = useState(false);
   const [currentLocation, setCurrentLocation] = useState<LocationUpdate | null>(null);
   const [status, setStatus] = useState<'idle' | 'tracking' | 'simulating'>('idle');
@@ -21,8 +20,8 @@ export default function Driver() {
     emitLocation(loc);
   };
 
-  // Hook up simulation logic with tracking ID
-  useSimulation(isSimulating, trackingId, handleLocationUpdate);
+  // Hook up simulation logic
+  useSimulation(isSimulating, handleLocationUpdate);
 
   // Hook up real geolocation logic
   useEffect(() => {
@@ -96,20 +95,14 @@ export default function Driver() {
             </p>
           </div>
 
-          <div className="space-y-3 w-full text-left bg-black/40 p-4 rounded-lg border border-white/5">
+          <div className="grid grid-cols-2 gap-4 w-full text-left bg-black/40 p-4 rounded-lg border border-white/5">
             <div>
-              <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Tracking ID</p>
-              <p className="font-mono text-lg text-primary">{trackingId}</p>
+              <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Latitude</p>
+              <p className="font-mono text-lg text-primary">{currentLocation?.lat.toFixed(6) || "---"}</p>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Latitude</p>
-                <p className="font-mono text-lg text-primary">{currentLocation?.lat.toFixed(6) || "---"}</p>
-              </div>
-              <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Longitude</p>
-                <p className="font-mono text-lg text-primary">{currentLocation?.lng.toFixed(6) || "---"}</p>
-              </div>
+            <div>
+              <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">Longitude</p>
+              <p className="font-mono text-lg text-primary">{currentLocation?.lng.toFixed(6) || "---"}</p>
             </div>
           </div>
 

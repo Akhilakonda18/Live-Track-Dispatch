@@ -54,12 +54,7 @@ export function MapMarker({ lat, lng }: MapMarkerProps) {
   }, [lat, lng, map]);
 
   return (
-    <Marker 
-      ref={markerRef} 
-      position={[lat, lng]} 
-      icon={vanIcon}
-      data-testid="marker-vehicle-location"
-    >
+    <Marker ref={markerRef} position={[lat, lng]} icon={vanIcon}>
       <Popup className="font-sans text-sm font-medium">
         Vehicle Location<br />
         <span className="text-xs text-muted-foreground font-mono">
