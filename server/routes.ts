@@ -19,18 +19,36 @@ export async function registerRoutes(
   io.on("connection", async (socket) => {
     console.log("Client connected");
 
-    // Send last known location to newly connected clients
-    const lastLocation = await storage.getLastLocation();
-    if (lastLocation) {
-      socket.emit("location_update", lastLocation);
-    }
-
-    socket.on("update_location", async (data: { lat: number; lng: number }) => {
-      // Update storage
-      await storage.setLastLocation(data);
+    // Handle tracking ID subscription
+    socket.on("subscribe_to_tracking", async (trackingId: string) => {
+      console.log(`Client subscribed to tracking: ${trackingId}`);
       
-      // Broadcast to all other clients (customers)
-      socket.broadcast.emit("location_update", data);
+      // Join a room for this tracking ID
+      socket.join(`tracking:${trackingId}`);
+      
+      // Send current location if available
+      const location = await storage.getLocationByTrackingId(trackingId);
+      if (location) {
+        socket.emit("location_update", location);
+      }
+    });
+
+    socket.on("unsubscribe_from_tracking", (trackingId: string) => {
+      console.log(`Client unsubscribed from tracking: ${trackingId}`);
+      socket.leave(`tracking:${trackingId}`);
+    });
+
+    socket.on("get_all_vehicles", async () => {
+      const vehicles = await storage.getAllTrackedVehicles();
+      socket.emit("all_vehicles", vehicles);
+    });
+
+    socket.on("update_location", async (data: { trackingId: string; lat: number; lng: number; driverName?: string }) => {
+      // Update storage
+      await storage.setLocation(data);
+      
+      // Broadcast to all clients watching this tracking ID
+      io.to(`tracking:${data.trackingId}`).emit("location_update", data);
     });
 
     socket.on("disconnect", () => {

@@ -1,25 +1,46 @@
 import { type LocationUpdate } from "@shared/schema";
 
 export interface IStorage {
-  // For this MVP, we might just keep the last location in memory
-  // but let's implement the interface structure.
-  getLastLocation(): Promise<LocationUpdate | undefined>;
-  setLastLocation(location: LocationUpdate): Promise<void>;
+  getLocationByTrackingId(trackingId: string): Promise<LocationUpdate | undefined>;
+  setLocation(location: LocationUpdate): Promise<void>;
+  getAllTrackedVehicles(): Promise<LocationUpdate[]>;
 }
 
 export class MemStorage implements IStorage {
-  private lastLocation: LocationUpdate | undefined;
+  private vehicles: Map<string, LocationUpdate> = new Map();
 
   constructor() {
-    this.lastLocation = undefined;
+    // Pre-populate with demo vehicles for simulation
+    this.vehicles.set("ORDER123", {
+      trackingId: "ORDER123",
+      lat: 40.7577,
+      lng: -73.9855,
+      driverName: "John Smith"
+    });
+    this.vehicles.set("ORDER456", {
+      trackingId: "ORDER456",
+      lat: 40.7580,
+      lng: -73.9860,
+      driverName: "Sarah Johnson"
+    });
+    this.vehicles.set("ORDER789", {
+      trackingId: "ORDER789",
+      lat: 40.7575,
+      lng: -73.9850,
+      driverName: "Mike Davis"
+    });
   }
 
-  async getLastLocation(): Promise<LocationUpdate | undefined> {
-    return this.lastLocation;
+  async getLocationByTrackingId(trackingId: string): Promise<LocationUpdate | undefined> {
+    return this.vehicles.get(trackingId);
   }
 
-  async setLastLocation(location: LocationUpdate): Promise<void> {
-    this.lastLocation = location;
+  async setLocation(location: LocationUpdate): Promise<void> {
+    this.vehicles.set(location.trackingId, location);
+  }
+
+  async getAllTrackedVehicles(): Promise<LocationUpdate[]> {
+    return Array.from(this.vehicles.values());
   }
 }
 

@@ -49,14 +49,19 @@ export function MapMarker({ lat, lng }: MapMarkerProps) {
     // This prevents the shaking from aggressive camera updates
     const bounds = map.getBounds();
     if (!bounds.contains([lat, lng])) {
-      map.panTo([lat, lng], { animate: true });
+      map.panTo([lat, lng], { animate: true, duration: 1 });
     }
   }, [lat, lng, map]);
 
   return (
-    <Marker ref={markerRef} position={[lat, lng]} icon={vanIcon}>
+    <Marker 
+      ref={markerRef} 
+      position={[lat, lng]} 
+      icon={vanIcon}
+      data-testid="marker-vehicle-location"
+    >
       <Popup className="font-sans text-sm font-medium">
-        Van Location<br />
+        Vehicle Location<br />
         <span className="text-xs text-muted-foreground font-mono">
           {lat.toFixed(4)}, {lng.toFixed(4)}
         </span>

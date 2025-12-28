@@ -2,23 +2,75 @@ import { useSocket } from '@/hooks/use-socket';
 import { StatusBadge } from '@/components/StatusBadge';
 import { MapMarker } from '@/components/MapMarker';
 import { MapContainer, TileLayer, ZoomControl } from 'react-leaflet';
-import { Truck, Navigation, Search } from 'lucide-react';
+import { Truck, Navigation, Search, X } from 'lucide-react';
 import { Link } from 'wouter';
 import { useState } from 'react';
+import { Input } from '@/components/ui/input';
+import { Button } from '@/components/ui/button';
 
 // Default center (NYC)
 const DEFAULT_CENTER = { lat: 40.7128, lng: -74.0060 };
 
 export default function Home() {
-  const { isConnected, lastLocation } = useSocket();
+  const [searchTrackingId, setSearchTrackingId] = useState<string | undefined>();
+  const { isConnected, lastLocation, getAllVehicles } = useSocket(searchTrackingId);
   const [mapReady, setMapReady] = useState(false);
+  const [searchInput, setSearchInput] = useState('');
 
   // CartoDB Dark Matter tiles for that sleek, dark look
   const TILE_URL = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
   const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
 
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchInput.trim()) {
+      setSearchTrackingId(searchInput.toUpperCase());
+    }
+  };
+
+  const clearSearch = () => {
+    setSearchTrackingId(undefined);
+    setSearchInput('');
+  };
+
   return (
     <div className="relative w-full h-screen bg-black overflow-hidden">
+      {/* Top-left: Search Bar */}
+      <div className="absolute top-4 left-4 z-[1000] pointer-events-auto">
+        <form onSubmit={handleSearch} className="flex gap-2">
+          <Input
+            type="text"
+            placeholder="Enter Tracking ID (e.g., ORDER123)"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+            className="w-64 bg-black/60 border-primary/30 text-white placeholder:text-muted-foreground"
+            data-testid="input-tracking-id"
+          />
+          <Button
+            type="submit"
+            size="icon"
+            className="bg-primary/80 hover:bg-primary"
+            data-testid="button-search-tracking"
+          >
+            <Search className="w-4 h-4" />
+          </Button>
+          {searchTrackingId && (
+            <Button
+              type="button"
+              size="icon"
+              variant="ghost"
+              onClick={clearSearch}
+              data-testid="button-clear-search"
+            >
+              <X className="w-4 h-4" />
+            </Button>
+          )}
+        </form>
+        {searchTrackingId && (
+          <p className="text-xs text-primary mt-2">Tracking: {searchTrackingId}</p>
+        )}
+      </div>
+
       {/* Top-right corner: Driver Mode link and Status */}
       <div className="absolute top-4 right-4 z-[1000] flex flex-col items-end gap-2 pointer-events-auto">
         <Link href="/driver">
