@@ -48,4 +48,4 @@ Start the server:
 npm start
 ```
 
-Access the Dashboard: Open http://localhost:3000 in your browser.
+Access the Dashboard: Open https://403a8152-f144-4d4c-bb99-7bb69b769e2f-00-s72j6axqmsm7.kirk.replit.dev/ in your browser.
